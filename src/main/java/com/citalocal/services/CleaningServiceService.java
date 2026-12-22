@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
 import java.util.Locale;
 
 @Service
@@ -57,6 +58,63 @@ public class CleaningServiceService {
 
         }
 
+        // GET ALL SERVICES
+    public List<CleaningServiceResponse> getAll () {
 
+        return cleaningServiceRepository.findAll()
+                .stream()
+                .map(cleaningService -> new CleaningServiceResponse(
+                        cleaningService.getId(),
+                        cleaningService.getName(),
+                        cleaningService.getDescription(),
+                        cleaningService.getPrice(),
+                        cleaningService.getDuration()
+                ))
+                .toList();
+    }
 
+    // GET ONE BY ID
+    public CleaningServiceResponse findById(long id) {
+        // Buscar por su id
+        CleaningService cleaningService = cleaningServiceRepository.findById(id).orElseThrow(
+                () -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Cliente no encontrado. Pruebe de nuevo")
+        );
+
+        // Creamos la respuesta
+        return new CleaningServiceResponse(
+                cleaningService.getId(),
+                cleaningService.getName(),
+                cleaningService.getDescription(),
+                cleaningService.getPrice(),
+                cleaningService.getDuration()
+        );
+
+    }
+    // Update a service
+    public CleaningServiceResponse updateById(long id, CleaningServiceRequest request) {
+        //Buscar el servicio segun su id
+        CleaningService cleaningService = cleaningServiceRepository.findById(id).orElseThrow(
+                () -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Servicio no encontrado")
+        );
+
+        // CONVERTIR INFO DE REQUEST A ENTITY
+        cleaningService.setName(request.name());
+        cleaningService.setDescription(request.description());
+        cleaningService.setPrice(request.price());
+        cleaningService.setDuration(request.duration());
+        // GUARDAR EN LA BD
+        CleaningService cleaningServiceSaved = cleaningServiceRepository.save(cleaningService);
+
+        return new CleaningServiceResponse(
+                cleaningServiceSaved.getId(),
+                cleaningServiceSaved.getName(),
+                cleaningServiceSaved.getDescription(),
+                cleaningServiceSaved.getPrice(),
+                cleaningServiceSaved.getDuration()
+        );
+    }
 }
