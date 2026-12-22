@@ -11,13 +11,13 @@ import java.time.LocalTime;
 
 public record AppointmentResponse (
 
-        Long id,
+        long id,
         LocalDate date,
         LocalTime time,
-        Long cleaningServiceId,
+        long cleaningServiceId,
         String status,
         String notes,
-        Long clientId
+        long clientId
 ) {
 
 }

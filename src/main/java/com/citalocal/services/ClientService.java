@@ -28,7 +28,7 @@ public class ClientService {
 
     /*   REGISTAR UN CLIENT   */
 
-    public ClientResponse register(ClientRequest request) {
+    public ClientResponse createOne(ClientRequest request) {
         // Creo Client
         Client client = new Client();
         // Asignamos data de request a la entity

@@ -27,7 +27,7 @@ public class ClientController {
     /*      METODOS        */
     @PostMapping("/client/register")
     public ClientResponse registerOne(@Valid @RequestBody ClientRequest request) {
-        return clientService.register(request);
+        return clientService.createOne(request);
     }
 
     @GetMapping("/client/todos")

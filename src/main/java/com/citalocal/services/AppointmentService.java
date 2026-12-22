@@ -6,7 +6,7 @@ import com.citalocal.entity.Appointment;
 import com.citalocal.entity.CleaningService;
 import com.citalocal.entity.Client;
 import com.citalocal.repository.AppointmentRepository;
-import com.citalocal.repository.CleaningRepository;
+import com.citalocal.repository.CleaningServiceRepository;
 import com.citalocal.repository.ClientRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,14 +17,14 @@ public class AppointmentService {
 
     // INYECCION DE DEPENDENCIA
     private final AppointmentRepository appointmentRepository;
-    private final CleaningRepository cleaningRepository;
+    private final CleaningServiceRepository cleaningServiceRepository;
     private final ClientRepository clientRepository;
 
     // INICIALIZACION DE LA DEPENDENCIA
-    public AppointmentService (AppointmentRepository appointmentRepository, CleaningRepository cleaningRepository,
+    public AppointmentService (AppointmentRepository appointmentRepository, CleaningServiceRepository cleaningServiceRepository,
                                ClientRepository clientRepository) {
         this.appointmentRepository  = appointmentRepository;
-        this.cleaningRepository = cleaningRepository;
+        this.cleaningServiceRepository = cleaningServiceRepository;
         this.clientRepository = clientRepository;
 
     }
@@ -46,7 +46,7 @@ public AppointmentResponse createOne(AppointmentRequest request) {
 
         // BUSCAR ID DEL SERVICIO DE LIMPIEZA
     Long limpiezaId = request.cleaningServiceId();
-    CleaningService cleaningService = cleaningRepository.findById(limpiezaId)
+    CleaningService cleaningService = cleaningServiceRepository.findById(limpiezaId)
             .orElseThrow(
                     () -> new ResponseStatusException(
                             HttpStatus.NOT_FOUND,

@@ -10,10 +10,10 @@ public record AppointmentRequest (
         LocalDate date,
         @NotNull(message = "Hota de cita ocupada. Elija otra")
         LocalTime time,
-        Long cleaningServiceId,
+        long cleaningServiceId,
         String status,
         String notes,
-        Long clientId
+        long clientId
 ){
 
 }

@@ -60,13 +60,12 @@ public class GlobalExceptionHandler {
 
     /*  CONTROLAR ERRORES INTRODUCIDOS FORMATO INCORRECTO DESDE JSON  */
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<Map<String, String>> handleInvalidJson (HttpMessageNotReadableException ex) {
+    public ResponseEntity<Map<String, String>> handleInvalidJson(HttpMessageNotReadableException ex) {
 
         Map<String, String> error = new HashMap<>();
         error.put("message", "Los datos enviados no tienen un formato válido");
 
         return ResponseEntity.badRequest().body(error);
     }
-
 
 }
