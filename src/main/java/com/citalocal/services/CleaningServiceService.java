@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
 
@@ -23,8 +24,9 @@ public class CleaningServiceService {
 
 
 
-    // CREAR UN SERVICIO -- CREATE ONE
 
+
+    // CREAR UN SERVICIO -- CREATE ONE
     public CleaningServiceResponse createOne(CleaningServiceRequest request) {
 
         // Normalizar el texto del nombre y verificar si ya existe
@@ -92,6 +94,7 @@ public class CleaningServiceService {
         );
 
     }
+
     // Update a service
     public CleaningServiceResponse updateById(long id, CleaningServiceRequest request) {
         //Buscar el servicio segun su id
@@ -116,5 +119,20 @@ public class CleaningServiceService {
                 cleaningServiceSaved.getPrice(),
                 cleaningServiceSaved.getDuration()
         );
+    }
+
+
+    // Price higher than
+    public List<CleaningServiceResponse> findPriceHighThan (BigDecimal price) {
+        return cleaningServiceRepository.findPriceHighThan(price)
+                .stream()
+                .map(cleaningService -> new CleaningServiceResponse(
+                        cleaningService.getId(),
+                        cleaningService.getName(),
+                        cleaningService.getDescription(),
+                        cleaningService.getPrice(),
+                        cleaningService.getDuration()
+                ))
+                .toList();
     }
 }
