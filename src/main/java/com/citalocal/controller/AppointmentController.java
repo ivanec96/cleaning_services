@@ -3,9 +3,9 @@ package com.citalocal.controller;
 import com.citalocal.dto.AppointmentRequest;
 import com.citalocal.dto.AppointmentResponse;
 import com.citalocal.services.AppointmentService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
+@RestController
 public class AppointmentController {
 
     private final AppointmentService appointmentService;
@@ -17,5 +17,15 @@ public class AppointmentController {
     @PostMapping("/appointment/create")
     public AppointmentResponse createOne (@RequestBody AppointmentRequest request) {
         return appointmentService.createOne(request);
+    }
+
+    @GetMapping("/appointment/{id}")
+    public AppointmentResponse findById(@PathVariable long id) {
+        return appointmentService.findById(id);
+    }
+
+    @PutMapping("/appointment/{id}")
+    public AppointmentResponse updateById (@PathVariable long id, @RequestBody AppointmentRequest request) {
+        return appointmentService.updateById(id,request);
     }
 }
