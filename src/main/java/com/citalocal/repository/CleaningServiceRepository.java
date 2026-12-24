@@ -11,5 +11,6 @@ public interface CleaningServiceRepository extends JpaRepository<CleaningService
     // Verificar que no se introducen dos servicios con el mismo nombre
     boolean existsByName(String name );
 
-    List<CleaningService> findPriceHighThan (BigDecimal price);
+    List<CleaningService> findByPriceGreaterThan (BigDecimal price);
+    List<CleaningService> findByPriceLessThan (BigDecimal price);
 }

@@ -60,7 +60,7 @@ public class CleaningServiceService {
 
         }
 
-        // GET ALL SERVICES
+    // GET ALL SERVICES
     public List<CleaningServiceResponse> getAll () {
 
         return cleaningServiceRepository.findAll()
@@ -76,12 +76,12 @@ public class CleaningServiceService {
     }
 
     // GET ONE BY ID
-    public CleaningServiceResponse findById(long id) {
+    public CleaningServiceResponse findById (long id) {
         // Buscar por su id
         CleaningService cleaningService = cleaningServiceRepository.findById(id).orElseThrow(
                 () -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
-                        "Cliente no encontrado. Pruebe de nuevo")
+                        "Cliente no encontrado.")
         );
 
         // Creamos la respuesta
@@ -96,7 +96,7 @@ public class CleaningServiceService {
     }
 
     // Update a service
-    public CleaningServiceResponse updateById(long id, CleaningServiceRequest request) {
+    public CleaningServiceResponse updateById (long id, CleaningServiceRequest request) {
         //Buscar el servicio segun su id
         CleaningService cleaningService = cleaningServiceRepository.findById(id).orElseThrow(
                 () -> new ResponseStatusException(
@@ -121,10 +121,9 @@ public class CleaningServiceService {
         );
     }
 
-
-    // Price higher than
-    public List<CleaningServiceResponse> findPriceHighThan (BigDecimal price) {
-        return cleaningServiceRepository.findPriceHighThan(price)
+    // Price greater than
+    public List<CleaningServiceResponse> findByPriceGreaterThan (BigDecimal price) {
+        return cleaningServiceRepository.findByPriceGreaterThan(price)
                 .stream()
                 .map(cleaningService -> new CleaningServiceResponse(
                         cleaningService.getId(),
@@ -134,5 +133,21 @@ public class CleaningServiceService {
                         cleaningService.getDuration()
                 ))
                 .toList();
+    }
+
+    // PRICE LESS THAN
+    public List<CleaningServiceResponse> findByPriceLessThan (BigDecimal price) {
+
+       return cleaningServiceRepository.findByPriceLessThan(price)
+                .stream()
+                .map( cleaningService -> new CleaningServiceResponse(
+                        cleaningService.getId(),
+                        cleaningService.getName(),
+                        cleaningService.getDescription(),
+                        cleaningService.getPrice(),
+                        cleaningService.getDuration()
+                ))
+               .toList();
+
     }
 }

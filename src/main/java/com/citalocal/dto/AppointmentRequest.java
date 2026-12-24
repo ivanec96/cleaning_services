@@ -1,5 +1,6 @@
 package com.citalocal.dto;
 
+import com.citalocal.enums.AppointmentStatus;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
@@ -11,7 +12,7 @@ public record AppointmentRequest (
         @NotNull(message = "Hota de cita ocupada. Elija otra")
         LocalTime time,
         long cleaningServiceId,
-        String status,
+        AppointmentStatus status,
         String notes,
         long clientId
 ){

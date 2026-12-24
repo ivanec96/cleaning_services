@@ -34,13 +34,20 @@ public class CleaningServiceController {
        return cleaningServiceService.updateById(id,request);
     }
 
-    @GetMapping("/cleaning-service/{price}")
-    public List<CleaningServiceResponse> findPriceHighThan (@PathVariable BigDecimal price) {
-        return cleaningServiceService.findPriceHighThan(price);
-    }
     @GetMapping("/cleaning-service")
     public List<CleaningServiceResponse> getAll () {
         return cleaningServiceService.getAll();
     }
 
+    // BUSCAR SERVICIO CON PRECIO MAYOR AL DE LA PETICION
+    @GetMapping("/cleaning-service/price/greater")
+    public List<CleaningServiceResponse> findPriceGreaterThan (@RequestParam BigDecimal price) {
+        return cleaningServiceService.findByPriceGreaterThan(price);
+    }
+
+    // BUSCAR SERVICIO CON PRECIO MENOR AL DE LA PETICION
+    @GetMapping("/appointment/price/less")
+    public List<CleaningServiceResponse> findByPriceLessThan (@RequestParam BigDecimal price) {
+        return cleaningServiceService.findByPriceLessThan(price);
+    }
 }

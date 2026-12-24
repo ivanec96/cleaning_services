@@ -1,6 +1,7 @@
 package com.citalocal.entity;
 
 
+import com.citalocal.enums.AppointmentStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -26,7 +27,8 @@ public class Appointment {
     @ManyToOne
     @JoinColumn(name="cleaning_service_id")
     private CleaningService cleaningService;
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private AppointmentStatus status;
     private String notes;
     @ManyToOne
     @JoinColumn(name="client_id")

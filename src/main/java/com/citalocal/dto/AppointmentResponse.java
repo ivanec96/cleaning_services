@@ -1,6 +1,7 @@
 package com.citalocal.dto;
 
 import com.citalocal.entity.Client;
+import com.citalocal.enums.AppointmentStatus;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
@@ -15,7 +16,7 @@ public record AppointmentResponse (
         LocalDate date,
         LocalTime time,
         long cleaningServiceId,
-        String status,
+        AppointmentStatus status,
         String notes,
         long clientId
 ) {
