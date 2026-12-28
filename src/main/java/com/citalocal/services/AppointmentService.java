@@ -10,6 +10,7 @@ import com.citalocal.repository.CleaningServiceRepository;
 import com.citalocal.repository.ClientRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -31,6 +32,7 @@ public class AppointmentService {
 
 
     // CREAR UN APPOINTMENT -- CREATE ONE
+    @Transactional
     public AppointmentResponse createOne (AppointmentRequest request) {
 
         // BUSCAR ID CLIENT de la peticion y verificamos si existe
@@ -81,6 +83,7 @@ public class AppointmentService {
 
 
     // GET ONE BY ID
+    @Transactional(readOnly = true)
     public AppointmentResponse findById (long id) {
 
         Appointment appointment = appointmentRepository.findById(id).orElseThrow(
@@ -102,6 +105,7 @@ public class AppointmentService {
 
 
     // UPDATE ONE BY ID
+    @Transactional
     public AppointmentResponse updateById (long id, AppointmentRequest request) {
         //Encontrar la cita
         Appointment appointment =

@@ -6,11 +6,11 @@ import com.citalocal.entity.CleaningService;
 import com.citalocal.repository.CleaningServiceRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Locale;
 
 @Service
 public class CleaningServiceService {
@@ -27,6 +27,7 @@ public class CleaningServiceService {
 
 
     // CREAR UN SERVICIO -- CREATE ONE
+    @Transactional
     public CleaningServiceResponse createOne(CleaningServiceRequest request) {
 
         // Normalizar el texto del nombre y verificar si ya existe
@@ -61,6 +62,7 @@ public class CleaningServiceService {
         }
 
     // GET ALL SERVICES
+    @Transactional(readOnly = true)
     public List<CleaningServiceResponse> getAll () {
 
         return cleaningServiceRepository.findAll()
@@ -76,6 +78,7 @@ public class CleaningServiceService {
     }
 
     // GET ONE BY ID
+    @Transactional(readOnly = true)
     public CleaningServiceResponse findById (long id) {
         // Buscar por su id
         CleaningService cleaningService = cleaningServiceRepository.findById(id).orElseThrow(
@@ -96,6 +99,7 @@ public class CleaningServiceService {
     }
 
     // Update a service
+    @Transactional
     public CleaningServiceResponse updateById (long id, CleaningServiceRequest request) {
         //Buscar el servicio segun su id
         CleaningService cleaningService = cleaningServiceRepository.findById(id).orElseThrow(

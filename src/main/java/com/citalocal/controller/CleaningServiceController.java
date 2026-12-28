@@ -46,7 +46,7 @@ public class CleaningServiceController {
     }
 
     // BUSCAR SERVICIO CON PRECIO MENOR AL DE LA PETICION
-    @GetMapping("/appointment/price/less")
+    @GetMapping("/cleaning-service/price/less")
     public List<CleaningServiceResponse> findByPriceLessThan (@RequestParam BigDecimal price) {
         return cleaningServiceService.findByPriceLessThan(price);
     }

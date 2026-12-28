@@ -5,8 +5,8 @@ import com.citalocal.dto.ClientResponse;
 import com.citalocal.entity.Client;
 import com.citalocal.repository.ClientRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -28,6 +28,7 @@ public class ClientService {
 
     /*   REGISTAR UN CLIENT   */
 
+    @Transactional
     public ClientResponse createOne(ClientRequest request) {
         // Creo Client
         Client client = new Client();
@@ -69,6 +70,7 @@ public class ClientService {
     }
 
     /*   OBTENER UN CLIENT POR SU ID  */
+    @Transactional(readOnly = true)
     public ClientResponse findById(Long id) {
 
         // Buscamos el cliente del repositorio y lo guardamos en una entity
@@ -91,6 +93,7 @@ public class ClientService {
         );
     }
 
+    @Transactional
     public ClientResponse updateOne(Long id, ClientRequest request) {
         // Busco el client por su id
         Client client = clientRepository.findById(id).orElseThrow(
@@ -117,6 +120,8 @@ public class ClientService {
                 saveClient.getBirthDate()
         );
     }
+
+    @Transactional
     public void deleteById(Long id) {
 
         // Buscar client segun id
