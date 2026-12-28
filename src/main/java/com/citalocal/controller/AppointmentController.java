@@ -3,6 +3,7 @@ package com.citalocal.controller;
 import com.citalocal.dto.AppointmentRequest;
 import com.citalocal.dto.AppointmentResponse;
 import com.citalocal.services.AppointmentService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -15,7 +16,7 @@ public class AppointmentController {
     }
 
     @PostMapping("/appointment/create")
-    public AppointmentResponse createOne (@RequestBody AppointmentRequest request) {
+    public AppointmentResponse createOne (@Valid @RequestBody AppointmentRequest request) {
         return appointmentService.createOne(request);
     }
 
@@ -25,7 +26,7 @@ public class AppointmentController {
     }
 
     @PutMapping("/appointment/{id}")
-    public AppointmentResponse updateById (@PathVariable long id, @RequestBody AppointmentRequest request) {
+    public AppointmentResponse updateById (@Valid @PathVariable long id, @RequestBody AppointmentRequest request) {
         return appointmentService.updateById(id,request);
     }
 }

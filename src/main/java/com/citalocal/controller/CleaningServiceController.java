@@ -3,6 +3,7 @@ package com.citalocal.controller;
 import com.citalocal.dto.CleaningServiceRequest;
 import com.citalocal.dto.CleaningServiceResponse;
 import com.citalocal.services.CleaningServiceService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -19,7 +20,7 @@ public class CleaningServiceController {
 
 
     @PostMapping("/cleaning-service")
-    public CleaningServiceResponse createOne (@RequestBody CleaningServiceRequest request) {
+    public CleaningServiceResponse createOne (@Valid @RequestBody CleaningServiceRequest request) {
         return cleaningServiceService.createOne(request);
     }
 
@@ -30,7 +31,7 @@ public class CleaningServiceController {
 
 
     @PutMapping("/cleaning-service/{id}")
-    public CleaningServiceResponse updateOne(@PathVariable  long id, @RequestBody CleaningServiceRequest request) {
+    public CleaningServiceResponse updateOne(@Valid @PathVariable  long id, @RequestBody CleaningServiceRequest request) {
        return cleaningServiceService.updateById(id,request);
     }
 
